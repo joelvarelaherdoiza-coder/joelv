@@ -83,7 +83,7 @@
           Explora por Cantón
         </h2>
         <p class="text-slate-600 text-sm sm:text-base mt-1">
-          Selecciona un cantón para conocer sus atractivos turísticos, rutas para llegar y su plato típico con fotografía.
+          Filtra aquí mismo o abre cada cantón en una página nueva desde el botón de abrir en otra página.
         </p>
       </div>
       <span id="contador-lugares" class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg self-start md:self-auto">
@@ -96,23 +96,23 @@
       <button data-canton="todos" onclick="filtrarCanton('todos')" class="btn-canton px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-emerald-600 text-white shadow-md shadow-emerald-600/20">
         Todos los Cantones
       </button>
-      <button data-canton="ibarra" onclick="filtrarCanton('ibarra')" class="btn-canton px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700">
-        Ibarra
+      <button data-canton="ibarra" onclick="abrirPaginaCanton('ibarra')" class="btn-canton px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700">
+        Ibarra ↗
       </button>
-      <button data-canton="otavalo" onclick="filtrarCanton('otavalo')" class="btn-canton px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700">
-        Otavalo
+      <button data-canton="otavalo" onclick="abrirPaginaCanton('otavalo')" class="btn-canton px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700">
+        Otavalo ↗
       </button>
-      <button data-canton="cotacachi" onclick="filtrarCanton('cotacachi')" class="btn-canton px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700">
-        Cotacachi
+      <button data-canton="cotacachi" onclick="abrirPaginaCanton('cotacachi')" class="btn-canton px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700">
+        Cotacachi ↗
       </button>
-      <button data-canton="antonio-ante" onclick="filtrarCanton('antonio-ante')" class="btn-canton px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700">
-        Antonio Ante
+      <button data-canton="antonio-ante" onclick="abrirPaginaCanton('antonio-ante')" class="btn-canton px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700">
+        Antonio Ante ↗
       </button>
-      <button data-canton="pimampiro" onclick="filtrarCanton('pimampiro')" class="btn-canton px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700">
-        Pimampiro
+      <button data-canton="pimampiro" onclick="abrirPaginaCanton('pimampiro')" class="btn-canton px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700">
+        Pimampiro ↗
       </button>
-      <button data-canton="urcuqui" onclick="filtrarCanton('urcuqui')" class="btn-canton px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700">
-        San Miguel de Urcuquí
+      <button data-canton="urcuqui" onclick="abrirPaginaCanton('urcuqui')" class="btn-canton px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white text-slate-700 border border-slate-200 hover:border-emerald-500 hover:text-emerald-700">
+        San Miguel de Urcuquí ↗
       </button>
     </div>
 
@@ -199,13 +199,11 @@
         <h3 id="modal-titulo" class="text-2xl font-extrabold text-slate-900"></h3>
         <p id="modal-descripcion" class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed"></p>
 
-        <!-- Bloque Cómo Llegar en el Modal -->
         <div class="mt-4 p-3.5 rounded-xl bg-emerald-50/90 border border-emerald-200/80">
           <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block">Cómo llegar</span>
           <p id="modal-llegada" class="text-sm font-medium text-slate-800 mt-0.5 leading-relaxed"></p>
         </div>
 
-        <!-- Bloque de Plato Típico con foto en el Modal -->
         <div class="mt-3.5 p-3 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center gap-3.5">
           <img id="modal-plato-img" src="" alt="" class="w-16 h-16 rounded-lg object-cover shrink-0 border border-amber-200 bg-amber-100" />
           <div>
@@ -308,182 +306,112 @@
 
     const lugaresTuristicos = [
       {
-        canton: "ibarra",
-        cantonNombre: "Ibarra",
-        nombre: "Laguna de Yahuarcocha",
-        categoria: "Naturaleza y Deporte",
-        altitud: "2.210 m s. n. m.",
-        platoTipico: "Tilapia frita con patacones y choclo con queso",
-        platoImagen: fotosPlatos.trucha,
+        canton: "ibarra", cantonNombre: "Ibarra", nombre: "Laguna de Yahuarcocha", categoria: "Naturaleza y Deporte", altitud: "2.210 m s. n. m.",
+        platoTipico: "Tilapia frita con patacones y choclo con queso", platoImagen: fotosPlatos.trucha,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Laguna%20de%20Yahuarcocha,%20La%20Dolorosa%20del%20Priorato,%20Ecuador,%202015-07-21,%20DD%2031-33%20PAN.JPG?width=1000",
         descripcion: "Laguna de origen glaciar rodeada de miradores naturales, gastronomía típica alrededor del malecón y el autódromo internacional José Tobar Tobar.",
         comoLlegar: "A unos 6–8 km al noreste del centro de Ibarra (aprox. 15 min en auto, taxi o bus local hacia Yahuarcocha).",
         actividades: "Paseos en lancha, ciclismo, gastronomía local, fotografía panorámica."
       },
       {
-        canton: "ibarra",
-        cantonNombre: "Ibarra",
-        nombre: "Volcán Imbabura (Taita Imbabura)",
-        categoria: "Montañismo",
-        altitud: "4.630 m s. n. m.",
-        platoTipico: "Empanadas de morocho y café pasado en comunidades de falda",
-        platoImagen: fotosPlatos.empanadasMorocho,
+        canton: "ibarra", cantonNombre: "Ibarra", nombre: "Volcán Imbabura (Taita Imbabura)", categoria: "Montañismo", altitud: "4.630 m s. n. m.",
+        platoTipico: "Empanadas de morocho y café pasado en comunidades de falda", platoImagen: fotosPlatos.empanadasMorocho,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Volc%C3%A1n%20Imbabura.jpg?width=1000",
         descripcion: "Imponente volcán inactivo y guardián espiritual de la provincia. Su cumbre ofrece vistas de 360 grados hacia todos los valles y lagunas del norte andino.",
         comoLlegar: "Acceso por vías hacia comunidades de falda (como La Esperanza o San Francisco) en vehículo o transporte local, seguido de ascenso a pie.",
         actividades: "Alta montaña, senderismo, avistamiento de aves andinas."
       },
       {
-        canton: "ibarra",
-        cantonNombre: "Ibarra",
-        nombre: "Parque Pedro Moncayo y Centro Histórico",
-        categoria: "Patrimonio y Cultura",
-        altitud: "2.225 m s. n. m.",
-        platoTipico: "Helados de paila de mora o guanábana y nogadas",
-        platoImagen: fotosPlatos.helados,
+        canton: "ibarra", cantonNombre: "Ibarra", nombre: "Parque Pedro Moncayo y Centro Histórico", categoria: "Patrimonio y Cultura", altitud: "2.225 m s. n. m.",
+        platoTipico: "Helados de paila de mora o guanábana y nogadas", platoImagen: fotosPlatos.helados,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Parque%20Pedro%20Moncayo,%20Ibarra.jpg?width=1000",
         descripcion: "Corazón de la 'Ciudad Blanca', rodeado por la Catedral de Ibarra, el Palacio Municipal y casonas coloniales donde degustar dulces tradicionales.",
         comoLlegar: "Ubicado en el centro de Ibarra; se llega fácilmente a pie desde el casco céntrico o en taxi y transporte urbano.",
         actividades: "Recorridos culturales, arquitectura, gastronomía tradicional."
       },
       {
-        canton: "otavalo",
-        cantonNombre: "Otavalo",
-        nombre: "Plaza de los Ponchos",
-        categoria: "Cultura y Artesanías",
-        altitud: "2.530 m s. n. m.",
-        platoTipico: "Fritada otavaleña con mote, tortillas de papa y chicha de jora",
-        platoImagen: fotosPlatos.fritada,
+        canton: "otavalo", cantonNombre: "Otavalo", nombre: "Plaza de los Ponchos", categoria: "Cultura y Artesanías", altitud: "2.530 m s. n. m.",
+        platoTipico: "Fritada otavaleña con mote, tortillas de papa y chicha de jora", platoImagen: fotosPlatos.fritada,
         imagen: "plaza-de-los-ponchos.png",
         descripcion: "El mercado artesanal indígena más famoso de Sudamérica. Tejidos en lana de alpaca, tapices, bordados, joyería y música andina en vivo.",
         comoLlegar: "Desde Ibarra son unos 20–22 km al sur por la Panamericana Norte (E35), en aprox. 30–35 min en bus intercantonal o auto.",
         actividades: "Turismo cultural, compras artesanales, fotografía."
       },
       {
-        canton: "otavalo",
-        cantonNombre: "Otavalo",
-        nombre: "Cascada de Peguche",
-        categoria: "Naturaleza y Espiritualidad",
-        altitud: "2.670 m s. n. m.",
-        platoTipico: "Empanadas de morocho, humitas y café pasado en leña",
-        platoImagen: fotosPlatos.empanadasMorocho,
+        canton: "otavalo", cantonNombre: "Otavalo", nombre: "Cascada de Peguche", categoria: "Naturaleza y Espiritualidad", altitud: "2.670 m s. n. m.",
+        platoTipico: "Empanadas de morocho, humitas y café pasado en leña", platoImagen: fotosPlatos.empanadasMorocho,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Cascada%20de%20Peguche,%20en%20Imbabura.jpg?width=1000",
         descripcion: "Salto de agua sagrado de 20 metros dentro de un bosque protector de eucaliptos. Escenario de baños rituales durante la fiesta del Inti Raymi.",
         comoLlegar: "Desde Otavalo toma el desvío hacia la parroquia Peguche (unos 10–15 min en auto, taxi o bus) y camina por el sendero del parque.",
         actividades: "Senderismo, camping, baños rituales, picnic."
       },
       {
-        canton: "otavalo",
-        cantonNombre: "Otavalo",
-        nombre: "Lago San Pablo",
-        categoria: "Lagos y Recreación",
-        altitud: "2.660 m s. n. m.",
-        platoTipico: "Carnes asadas y cuy con papas y salsa de maní",
-        platoImagen: fotosPlatos.carnesColoradas,
+        canton: "otavalo", cantonNombre: "Otavalo", nombre: "Lago San Pablo", categoria: "Lagos y Recreación", altitud: "2.660 m s. n. m.",
+        platoTipico: "Carnes asadas y cuy con papas y salsa de maní", platoImagen: fotosPlatos.carnesColoradas,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Volc%C3%A1n%20Imbabura%20y%20lago%20San%20Pablo.jpg?width=1000",
         descripcion: "El lago natural más grande de la provincia, ubicado a los pies del Volcán Imbabura, rodeado de comunidades ancestrales y muelles turísticos.",
         comoLlegar: "A pocos minutos al sureste de Otavalo por la vía perimetral del lago y accesos hacia Espejo o González Suárez.",
         actividades: "Deportes náuticos, paseos en lancha, gastronomía local."
       },
       {
-        canton: "otavalo",
-        cantonNombre: "Otavalo",
-        nombre: "Lagunas de Mojanda",
-        categoria: "Páramo y Trekking",
-        altitud: "3.716 m s. n. m.",
-        platoTipico: "Trucha de páramo frita y agua de sunfo caliente",
-        platoImagen: fotosPlatos.trucha,
+        canton: "otavalo", cantonNombre: "Otavalo", nombre: "Lagunas de Mojanda", categoria: "Páramo y Trekking", altitud: "3.716 m s. n. m.",
+        platoTipico: "Trucha de páramo frita y agua de sunfo caliente", platoImagen: fotosPlatos.trucha,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Lagunas%20de%20Mojanda%2001.jpg?width=1000",
         descripcion: "Complejo lacustre de origen volcánico compuesto por Caricocha, Huarmicocha y Yanacocha, punto de partida para ascender al cerro Fuya Fuya.",
         comoLlegar: "Desde Otavalo se asciende por vía de montaña hacia el páramo (unos 17–18 km, aprox. 45–60 min en vehículo).",
         actividades: "Trekking, camping de altura, pesca deportiva, observación de flora."
       },
       {
-        canton: "cotacachi",
-        cantonNombre: "Cotacachi",
-        nombre: "Laguna de Cuicocha",
-        categoria: "Reserva Ecológica",
-        altitud: "3.068 m s. n. m.",
-        platoTipico: "Carnes coloradas cotacacheñas con empanadas de queso y mote",
-        platoImagen: fotosPlatos.carnesColoradas,
+        canton: "cotacachi", cantonNombre: "Cotacachi", nombre: "Laguna de Cuicocha", categoria: "Reserva Ecológica", altitud: "3.068 m s. n. m.",
+        platoTipico: "Carnes coloradas cotacacheñas con empanadas de queso y mote", platoImagen: fotosPlatos.carnesColoradas,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Cuicocha,%20Ecuador%20Reserva%20ecol%C3%B3gica%20Cotacachi-Cayapasm,,.jpg?width=1000",
         descripcion: "Caldera volcánica de aguas azul intenso con dos islotes centrales (Yerovi y Teodoro Wolf). Cuenta con un sendero panorámico de 14 km alrededor del cráter.",
         comoLlegar: "A unos 14–15 km al oeste de Cotacachi (aprox. 25–30 min en auto o transporte local hasta el ingreso de la reserva).",
         actividades: "Senderismo perimetral, paseos en bote, observación de orquídeas."
       },
       {
-        canton: "cotacachi",
-        cantonNombre: "Cotacachi",
-        nombre: "Volcán Cotacachi (Mama Cotacachi)",
-        categoria: "Alta Montaña",
-        altitud: "4.944 m s. n. m.",
-        platoTipico: "Empanadas de morocho y chocolate caliente con queso de hoja",
-        platoImagen: fotosPlatos.empanadasMorocho,
+        canton: "cotacachi", cantonNombre: "Cotacachi", nombre: "Volcán Cotacachi (Mama Cotacachi)", categoria: "Alta Montaña", altitud: "4.944 m s. n. m.",
+        platoTipico: "Empanadas de morocho y chocolate caliente con queso de hoja", platoImagen: fotosPlatos.empanadasMorocho,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Volc%C3%A1n%20Cotacachi.jpg?width=1000",
         descripcion: "La cumbre más alta de la provincia de Imbabura, parte fundamental del Geoparque Mundial UNESCO y de la mitología andina local.",
         comoLlegar: "Acceso desde Cotacachi hacia la zona de la reserva y rutas de montaña; recomendable ir con guía y vehículo adecuado.",
         actividades: "Andinismo, fotografía de paisaje, caminatas de aclimatación."
       },
       {
-        canton: "cotacachi",
-        cantonNombre: "Cotacachi",
-        nombre: "Valle de Íntag y Termas de Nangulví",
-        categoria: "Bosque Nublado y Termas",
-        altitud: "1.300 m s. n. m.",
-        platoTipico: "Trucha frita del río Íntag y café orgánico de altura",
-        platoImagen: fotosPlatos.trucha,
+        canton: "cotacachi", cantonNombre: "Cotacachi", nombre: "Valle de Íntag y Termas de Nangulví", categoria: "Bosque Nublado y Termas", altitud: "1.300 m s. n. m.",
+        platoTipico: "Trucha frita del río Íntag y café orgánico de altura", platoImagen: fotosPlatos.trucha,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Aguas%20Termales%20Nangulvi%20(Zona%20Intag)%20-%20panoramio.jpg?width=1000",
         descripcion: "Zona subtropical de enorme biodiversidad, café orgánico de altura, cascadas escondidas y piscinas de aguas termales junto al río Íntag.",
         comoLlegar: "Por carretera desde Cotacachi u Otavalo hacia la zona occidental de Íntag y Nangulví (trayecto de montaña con curvas).",
         actividades: "Aguas termales, rutas del café, aviturismo, rafting."
       },
       {
-        canton: "antonio-ante",
-        cantonNombre: "Antonio Ante",
-        nombre: "Complejo Cultural Fábrica Imbabura",
-        categoria: "Patrimonio Industrial",
-        altitud: "2.405 m s. n. m.",
-        platoTipico: "Fritada de Atuntaqui con tostado, maduro y ají de piedra",
-        platoImagen: fotosPlatos.fritada,
+        canton: "antonio-ante", cantonNombre: "Antonio Ante", nombre: "Complejo Cultural Fábrica Imbabura", categoria: "Patrimonio Industrial", altitud: "2.405 m s. n. m.",
+        platoTipico: "Fritada de Atuntaqui con tostado, maduro y ají de piedra", platoImagen: fotosPlatos.fritada,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/F%C3%A1brica%20Imbabura,%20Atuntaqui.jpg?width=1000",
         descripcion: "Antigua factoría textil de inicios del siglo XX convertida en museo interactivo que narra la historia obrera, industrial y ferroviaria del norte del Ecuador.",
         comoLlegar: "Ubicado en Atuntaqui, a unos 10–12 km al sur de Ibarra por la E35 (aprox. 15–20 min en bus o auto).",
         actividades: "Visitas guiadas al museo, exposiciones artísticas, turismo de compras textiles."
       },
       {
-        canton: "pimampiro",
-        cantonNombre: "Pimampiro",
-        nombre: "Páramos y Valle de Pimampiro",
-        categoria: "Aventura y Naturaleza",
-        altitud: "2.165 m s. n. m.",
-        platoTipico: "Trucha arcoíris frita y carnes asadas de Mariano Acosta",
-        platoImagen: fotosPlatos.trucha,
+        canton: "pimampiro", cantonNombre: "Pimampiro", nombre: "Páramos y Valle de Pimampiro", categoria: "Aventura y Naturaleza", altitud: "2.165 m s. n. m.",
+        platoTipico: "Trucha arcoíris frita y carnes asadas de Mariano Acosta", platoImagen: fotosPlatos.trucha,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Angochagua.jpg?width=1000",
         descripcion: "Miradores naturales entre los valles interandinos y los páramos orientales (Mariano Acosta y Lagunas de Puruhanta), famosos por sus rutas de ciclismo y terrazas agrícolas.",
         comoLlegar: "Desde Ibarra por la vía hacia Chota / Ambuquí / Pimampiro (aprox. 1 h a 1 h 15 min), y desde allí hacia Mariano Acosta o el páramo.",
         actividades: "Ciclismo de montaña, senderismo, pesca en lagunas de altura, agroturismo."
       },
       {
-        canton: "urcuqui",
-        cantonNombre: "San Miguel de Urcuquí",
-        nombre: "Termas de Chachimbiro",
-        categoria: "Salud y Bienestar",
-        altitud: "2.560 m s. n. m.",
-        platoTipico: "Empanadas de morocho con ají de pepa de sambo",
-        platoImagen: fotosPlatos.empanadasMorocho,
+        canton: "urcuqui", cantonNombre: "San Miguel de Urcuquí", nombre: "Termas de Chachimbiro", categoria: "Salud y Bienestar", altitud: "2.560 m s. n. m.",
+        platoTipico: "Empanadas de morocho con ají de pepa de sambo", platoImagen: fotosPlatos.empanadasMorocho,
         imagen: "termas-de-chachimbiro.png",
         descripcion: "Complejo geotermal alimentado por aguas volcánicas ricas en minerales con propiedades terapéuticas, rodeado de montañas y bosques nublados.",
         comoLlegar: "Desde el centro de Urcuquí continúa por la vía hacia Chachimbiro (unos 20–30 min en auto o transporte local).",
         actividades: "Balneoterapia, spa volcánico, caminatas ecológicas."
       },
       {
-        canton: "urcuqui",
-        cantonNombre: "San Miguel de Urcuquí",
-        nombre: "Ciudad del Conocimiento Yachay",
-        categoria: "Ciencia y Arquitectura",
-        altitud: "2.100 m s. n. m.",
-        platoTipico: "Fritada y hornado con mote y tortillas de papa",
-        platoImagen: fotosPlatos.fritada,
+        canton: "urcuqui", cantonNombre: "San Miguel de Urcuquí", nombre: "Ciudad del Conocimiento Yachay", categoria: "Ciencia y Arquitectura", altitud: "2.100 m s. n. m.",
+        platoTipico: "Fritada y hornado con mote y tortillas de papa", platoImagen: fotosPlatos.fritada,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Ciudad%20del%20Conocimiento%20Yachay,%20Urcuqu%C3%AD.jpg?width=1000",
         descripcion: "Campus universitario y parque tecnológico ubicado en el antiguo ingenio azucarero San José, combinando historia haciendera con investigación científica.",
         comoLlegar: "En el cantón San Miguel de Urcuquí; se llega en unos 30–40 min desde Ibarra por carretera hacia Urcuquí / Yachay.",
@@ -492,6 +420,78 @@
     ];
 
     const fallbackImg = "https://commons.wikimedia.org/wiki/Special:FilePath/Volc%C3%A1n%20Imbabura.jpg?width=1000";
+
+    function abrirPaginaCanton(canton) {
+      const info = infoCantones[canton];
+      if (!info) return;
+
+      const lugares = lugaresTuristicos.filter(l => l.canton === canton);
+      const tarjetasHtml = lugares.map(lugar => `
+        <article style="background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 4px 14px rgba(15,23,42,0.06);display:flex;flex-direction:column;">
+          <img src="${lugar.imagen}" alt="${lugar.nombre}" onerror="this.onerror=null;this.src='${fallbackImg}';" style="width:100%;height:210px;object-fit:cover;background:#e2e8f0;" />
+          <div style="padding:20px;display:flex;flex-direction:column;gap:10px;flex:1;">
+            <span style="font-size:11px;font-weight:800;text-transform:uppercase;color:#059669;">${lugar.categoria} • ${lugar.altitud}</span>
+            <h2 style="margin:0;font-size:20px;font-weight:800;color:#0f172a;">${lugar.nombre}</h2>
+            <p style="margin:0;font-size:14px;line-height:1.5;color:#475569;">${lugar.descripcion}</p>
+            <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px 12px;font-size:12px;color:#064e3b;">
+              <strong style="display:block;text-transform:uppercase;font-size:10px;color:#047857;margin-bottom:2px;">Cómo llegar</strong>
+              ${lugar.comoLlegar}
+            </div>
+            <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:12px;color:#78350f;display:flex;align-items:center;gap:10px;">
+              <img src="${lugar.platoImagen}" alt="${lugar.platoTipico}" style="width:44px;height:44px;border-radius:8px;object-fit:cover;flex-shrink:0;" />
+              <span><strong>Plato típico:</strong> ${lugar.platoTipico}</span>
+            </div>
+            <p style="margin:auto 0 0;padding-top:10px;border-top:1px solid #f1f5f9;font-size:12px;color:#64748b;">
+              <strong style="color:#334155;">Actividades:</strong> ${lugar.actividades}
+            </p>
+          </div>
+        </article>
+      `).join("");
+
+      const htmlPagina = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${info.titulo} | Turismo en Imbabura</title>
+</head>
+<body style="margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#1e293b;">
+  <header style="background:#fff;border-bottom:1px solid #e2e8f0;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;">
+    <strong>Imbabura • ${info.titulo}</strong>
+    <button onclick="window.close()" style="padding:8px 14px;border-radius:10px;border:1px solid #cbd5e1;background:#0f172a;color:#fff;font-weight:700;cursor:pointer;">Cerrar página</button>
+  </header>
+  <main style="max-width:1200px;margin:0 auto;padding:28px 20px 60px;">
+    <div style="background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:24px;margin-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center;">
+      <div style="max-width:720px;">
+        <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:#059669;">${info.subtitulo}</div>
+        <h1 style="margin:4px 0 8px;font-size:32px;font-weight:800;color:#0f172a;">${info.titulo}</h1>
+        <p style="margin:0;color:#475569;line-height:1.55;">${info.descripcion}</p>
+      </div>
+      <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;max-width:340px;">
+        <img src="${info.platoImagen}" alt="${info.platoNombre}" style="width:60px;height:60px;border-radius:10px;object-fit:cover;" />
+        <div>
+          <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#92400e;">Plato Típico</div>
+          <div style="font-size:14px;font-weight:800;color:#0f172a;">${info.platoNombre}</div>
+          <div style="font-size:12px;color:#475569;">${info.platoDesc}</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;">
+      ${tarjetasHtml}
+    </div>
+  </main>
+</body>
+</html>`;
+
+      const nuevaVentana = window.open("", "_blank");
+      if (nuevaVentana) {
+        nuevaVentana.document.open();
+        nuevaVentana.document.write(htmlPagina);
+        nuevaVentana.document.close();
+      } else {
+        filtrarCanton(canton);
+      }
+    }
 
     function renderizarLugares(cantonSeleccionado = "todos") {
       const grid = document.getElementById("grid-lugares");
@@ -531,13 +531,11 @@
                 ${lugar.descripcion}
               </p>
 
-              <!-- Bloque Cómo Llegar en la tarjeta -->
               <div class="mt-3 p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/75 text-xs text-emerald-950 flex-1">
                 <strong class="block text-[11px] uppercase tracking-wider text-emerald-800 mb-0.5">Cómo llegar</strong>
                 <span class="line-clamp-2 leading-snug">${lugar.comoLlegar}</span>
               </div>
 
-              <!-- Bloque de Plato Típico con foto real en la tarjeta -->
               <div class="mt-3 p-2.5 rounded-xl bg-amber-50/85 border border-amber-200/75 text-xs text-amber-950 flex items-center gap-2.5">
                 <img src="${lugar.platoImagen}"
                      alt="${lugar.platoTipico}"
