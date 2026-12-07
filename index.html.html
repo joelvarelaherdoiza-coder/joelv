@@ -42,17 +42,16 @@
       <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
         <a href="#cantones" class="hover:text-emerald-600 transition-colors">Explorar Cantones</a>
         <a href="#destinos" class="hover:text-emerald-600 transition-colors">Lugares Turísticos</a>
+        <a href="#video-imbabura" class="hover:text-emerald-600 transition-colors">Video</a>
       </nav>
     </div>
   </header>
 
   <!-- Portada / Hero -->
   <section class="relative overflow-hidden bg-slate-900 text-white">
-    <img
-      src="https://commons.wikimedia.org/wiki/Special:FilePath/Volc%C3%A1n%20Imbabura%20y%20lago%20San%20Pablo.jpg?width=1600"
-      alt="Volcán Imbabura y Lago San Pablo en Ecuador"
-      class="absolute inset-0 w-full h-full object-cover opacity-55"
-    />
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Volc%C3%A1n%20Imbabura%20y%20lago%20San%20Pablo.jpg?width=1600"
+         alt="Volcán Imbabura y Lago San Pablo en Ecuador"
+         class="absolute inset-0 w-full h-full object-cover opacity-55" />
     <div class="hero-gradient relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold tracking-wide uppercase mb-5">
@@ -62,7 +61,7 @@
           Descubre la magia de <span class="text-emerald-400">Imbabura</span>, la Provincia de los Lagos
         </h1>
         <p class="mt-5 text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
-          Explora sus 6 cantones llenos de volcanes milenarios, lagunas sagradas, cascadas cristalinas, gastronomía tradicional y una cultura viva incomparable.
+          Explora sus 6 cantones llenos de volcanes milenarios, lagunas sagradas, cascadas cristalinas, rutas de acceso, gastronomía tradicional y una cultura viva incomparable.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="#cantones" class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-950/30">
@@ -84,7 +83,7 @@
           Explora por Cantón
         </h2>
         <p class="text-slate-600 text-sm sm:text-base mt-1">
-          Selecciona un cantón para conocer sus atractivos turísticos y su plato típico con fotografía.
+          Selecciona un cantón para conocer sus atractivos turísticos, rutas para llegar y su plato típico con fotografía.
         </p>
       </div>
       <span id="contador-lugares" class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg self-start md:self-auto">
@@ -129,12 +128,10 @@
 
       <!-- Tarjeta destacada de Plato Típico del Cantón con foto -->
       <div class="shrink-0 bg-amber-50/90 border border-amber-200/80 rounded-xl p-3.5 lg:max-w-sm w-full flex items-center gap-3.5">
-        <img
-          id="canton-plato-img"
-          src="https://media.elcomercio.com/wp-content/uploads/2025/07/SABORES-4.jpg"
-          alt="Helados de paila de Ibarra"
-          class="w-20 h-20 rounded-lg object-cover shrink-0 border border-amber-200 bg-amber-100"
-        />
+        <img id="canton-plato-img"
+             src="https://media.elcomercio.com/wp-content/uploads/2025/07/SABORES-4.jpg"
+             alt="Helados de paila de Ibarra"
+             class="w-20 h-20 rounded-lg object-cover shrink-0 border border-amber-200 bg-amber-100" />
         <div class="min-w-0">
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 block">
             Plato Típico Emblemático
@@ -151,13 +148,41 @@
   </section>
 
   <!-- Cuadrícula de Lugares Turísticos -->
-  <main id="destinos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
+  <main id="destinos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-12">
     <div id="grid-lugares" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
   </main>
 
+  <!-- Sección de Video de Imbabura -->
+  <section id="video-imbabura" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Recorrido Audiovisual</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Conoce Imbabura en Video</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Mira un recorrido por los paisajes, lagunas y atractivos de la Provincia de los Lagos.
+          </p>
+        </div>
+        <a href="http://www.youtube.com/watch?v=jUjgE-qUy30" target="_blank" rel="noopener noreferrer"
+           class="text-sm font-bold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1 shrink-0">
+          Ver en YouTube <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="aspect-video w-full rounded-2xl overflow-hidden bg-slate-900">
+        <iframe
+          class="w-full h-full"
+          src="https://www.youtube.com/embed/jUjgE-qUy30"
+          title="Visitando Imbabura - La Provincia de los Lagos"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
   <!-- Modal de Detalles del Lugar -->
   <div id="modal-detalle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="relative h-64 sm:h-72 bg-slate-200">
         <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
         <button onclick="cerrarModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center font-bold text-lg transition-colors">
@@ -174,14 +199,15 @@
         <h3 id="modal-titulo" class="text-2xl font-extrabold text-slate-900"></h3>
         <p id="modal-descripcion" class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed"></p>
 
+        <!-- Bloque Cómo Llegar en el Modal -->
+        <div class="mt-4 p-3.5 rounded-xl bg-emerald-50/90 border border-emerald-200/80">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block">Cómo llegar</span>
+          <p id="modal-llegada" class="text-sm font-medium text-slate-800 mt-0.5 leading-relaxed"></p>
+        </div>
+
         <!-- Bloque de Plato Típico con foto en el Modal -->
-        <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center gap-3.5">
-          <img
-            id="modal-plato-img"
-            src=""
-            alt=""
-            class="w-16 h-16 rounded-lg object-cover shrink-0 border border-amber-200 bg-amber-100"
-          />
+        <div class="mt-3.5 p-3 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center gap-3.5">
+          <img id="modal-plato-img" src="" alt="" class="w-16 h-16 rounded-lg object-cover shrink-0 border border-amber-200 bg-amber-100" />
           <div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 block">Gastronomía recomendada</span>
             <p id="modal-plato" class="text-sm font-bold text-slate-900"></p>
@@ -213,7 +239,6 @@
   </footer>
 
   <script>
-    // URLs reales de platos típicos
     const fotosPlatos = {
       helados: "https://media.elcomercio.com/wp-content/uploads/2025/07/SABORES-4.jpg",
       fritada: "https://alimec.com.ec/mc-cormick/wp-content/uploads/2020/07/FRITADA-min-scaled.jpg",
@@ -282,7 +307,6 @@
     };
 
     const lugaresTuristicos = [
-      // IBARRA
       {
         canton: "ibarra",
         cantonNombre: "Ibarra",
@@ -293,6 +317,7 @@
         platoImagen: fotosPlatos.trucha,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Laguna%20de%20Yahuarcocha,%20La%20Dolorosa%20del%20Priorato,%20Ecuador,%202015-07-21,%20DD%2031-33%20PAN.JPG?width=1000",
         descripcion: "Laguna de origen glaciar rodeada de miradores naturales, gastronomía típica alrededor del malecón y el autódromo internacional José Tobar Tobar.",
+        comoLlegar: "A unos 6–8 km al noreste del centro de Ibarra (aprox. 15 min en auto, taxi o bus local hacia Yahuarcocha).",
         actividades: "Paseos en lancha, ciclismo, gastronomía local, fotografía panorámica."
       },
       {
@@ -305,6 +330,7 @@
         platoImagen: fotosPlatos.empanadasMorocho,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Volc%C3%A1n%20Imbabura.jpg?width=1000",
         descripcion: "Imponente volcán inactivo y guardián espiritual de la provincia. Su cumbre ofrece vistas de 360 grados hacia todos los valles y lagunas del norte andino.",
+        comoLlegar: "Acceso por vías hacia comunidades de falda (como La Esperanza o San Francisco) en vehículo o transporte local, seguido de ascenso a pie.",
         actividades: "Alta montaña, senderismo, avistamiento de aves andinas."
       },
       {
@@ -317,10 +343,9 @@
         platoImagen: fotosPlatos.helados,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Parque%20Pedro%20Moncayo,%20Ibarra.jpg?width=1000",
         descripcion: "Corazón de la 'Ciudad Blanca', rodeado por la Catedral de Ibarra, el Palacio Municipal y casonas coloniales donde degustar dulces tradicionales.",
+        comoLlegar: "Ubicado en el centro de Ibarra; se llega fácilmente a pie desde el casco céntrico o en taxi y transporte urbano.",
         actividades: "Recorridos culturales, arquitectura, gastronomía tradicional."
       },
-
-      // OTAVALO
       {
         canton: "otavalo",
         cantonNombre: "Otavalo",
@@ -331,6 +356,7 @@
         platoImagen: fotosPlatos.fritada,
         imagen: "plaza-de-los-ponchos.png",
         descripcion: "El mercado artesanal indígena más famoso de Sudamérica. Tejidos en lana de alpaca, tapices, bordados, joyería y música andina en vivo.",
+        comoLlegar: "Desde Ibarra son unos 20–22 km al sur por la Panamericana Norte (E35), en aprox. 30–35 min en bus intercantonal o auto.",
         actividades: "Turismo cultural, compras artesanales, fotografía."
       },
       {
@@ -343,6 +369,7 @@
         platoImagen: fotosPlatos.empanadasMorocho,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Cascada%20de%20Peguche,%20en%20Imbabura.jpg?width=1000",
         descripcion: "Salto de agua sagrado de 20 metros dentro de un bosque protector de eucaliptos. Escenario de baños rituales durante la fiesta del Inti Raymi.",
+        comoLlegar: "Desde Otavalo toma el desvío hacia la parroquia Peguche (unos 10–15 min en auto, taxi o bus) y camina por el sendero del parque.",
         actividades: "Senderismo, camping, baños rituales, picnic."
       },
       {
@@ -355,6 +382,7 @@
         platoImagen: fotosPlatos.carnesColoradas,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Volc%C3%A1n%20Imbabura%20y%20lago%20San%20Pablo.jpg?width=1000",
         descripcion: "El lago natural más grande de la provincia, ubicado a los pies del Volcán Imbabura, rodeado de comunidades ancestrales y muelles turísticos.",
+        comoLlegar: "A pocos minutos al sureste de Otavalo por la vía perimetral del lago y accesos hacia Espejo o González Suárez.",
         actividades: "Deportes náuticos, paseos en lancha, gastronomía local."
       },
       {
@@ -367,10 +395,9 @@
         platoImagen: fotosPlatos.trucha,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Lagunas%20de%20Mojanda%2001.jpg?width=1000",
         descripcion: "Complejo lacustre de origen volcánico compuesto por Caricocha, Huarmicocha y Yanacocha, punto de partida para ascender al cerro Fuya Fuya.",
+        comoLlegar: "Desde Otavalo se asciende por vía de montaña hacia el páramo (unos 17–18 km, aprox. 45–60 min en vehículo).",
         actividades: "Trekking, camping de altura, pesca deportiva, observación de flora."
       },
-
-      // COTACACHI
       {
         canton: "cotacachi",
         cantonNombre: "Cotacachi",
@@ -381,6 +408,7 @@
         platoImagen: fotosPlatos.carnesColoradas,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Cuicocha,%20Ecuador%20Reserva%20ecol%C3%B3gica%20Cotacachi-Cayapasm,,.jpg?width=1000",
         descripcion: "Caldera volcánica de aguas azul intenso con dos islotes centrales (Yerovi y Teodoro Wolf). Cuenta con un sendero panorámico de 14 km alrededor del cráter.",
+        comoLlegar: "A unos 14–15 km al oeste de Cotacachi (aprox. 25–30 min en auto o transporte local hasta el ingreso de la reserva).",
         actividades: "Senderismo perimetral, paseos en bote, observación de orquídeas."
       },
       {
@@ -393,6 +421,7 @@
         platoImagen: fotosPlatos.empanadasMorocho,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Volc%C3%A1n%20Cotacachi.jpg?width=1000",
         descripcion: "La cumbre más alta de la provincia de Imbabura, parte fundamental del Geoparque Mundial UNESCO y de la mitología andina local.",
+        comoLlegar: "Acceso desde Cotacachi hacia la zona de la reserva y rutas de montaña; recomendable ir con guía y vehículo adecuado.",
         actividades: "Andinismo, fotografía de paisaje, caminatas de aclimatación."
       },
       {
@@ -405,10 +434,9 @@
         platoImagen: fotosPlatos.trucha,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Aguas%20Termales%20Nangulvi%20(Zona%20Intag)%20-%20panoramio.jpg?width=1000",
         descripcion: "Zona subtropical de enorme biodiversidad, café orgánico de altura, cascadas escondidas y piscinas de aguas termales junto al río Íntag.",
+        comoLlegar: "Por carretera desde Cotacachi u Otavalo hacia la zona occidental de Íntag y Nangulví (trayecto de montaña con curvas).",
         actividades: "Aguas termales, rutas del café, aviturismo, rafting."
       },
-
-      // ANTONIO ANTE
       {
         canton: "antonio-ante",
         cantonNombre: "Antonio Ante",
@@ -419,10 +447,9 @@
         platoImagen: fotosPlatos.fritada,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/F%C3%A1brica%20Imbabura,%20Atuntaqui.jpg?width=1000",
         descripcion: "Antigua factoría textil de inicios del siglo XX convertida en museo interactivo que narra la historia obrera, industrial y ferroviaria del norte del Ecuador.",
+        comoLlegar: "Ubicado en Atuntaqui, a unos 10–12 km al sur de Ibarra por la E35 (aprox. 15–20 min en bus o auto).",
         actividades: "Visitas guiadas al museo, exposiciones artísticas, turismo de compras textiles."
       },
-
-      // PIMAMPIRO
       {
         canton: "pimampiro",
         cantonNombre: "Pimampiro",
@@ -433,10 +460,9 @@
         platoImagen: fotosPlatos.trucha,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Angochagua.jpg?width=1000",
         descripcion: "Miradores naturales entre los valles interandinos y los páramos orientales (Mariano Acosta y Lagunas de Puruhanta), famosos por sus rutas de ciclismo y terrazas agrícolas.",
+        comoLlegar: "Desde Ibarra por la vía hacia Chota / Ambuquí / Pimampiro (aprox. 1 h a 1 h 15 min), y desde allí hacia Mariano Acosta o el páramo.",
         actividades: "Ciclismo de montaña, senderismo, pesca en lagunas de altura, agroturismo."
       },
-
-      // SAN MIGUEL DE URCUQUÍ
       {
         canton: "urcuqui",
         cantonNombre: "San Miguel de Urcuquí",
@@ -447,6 +473,7 @@
         platoImagen: fotosPlatos.empanadasMorocho,
         imagen: "termas-de-chachimbiro.png",
         descripcion: "Complejo geotermal alimentado por aguas volcánicas ricas en minerales con propiedades terapéuticas, rodeado de montañas y bosques nublados.",
+        comoLlegar: "Desde el centro de Urcuquí continúa por la vía hacia Chachimbiro (unos 20–30 min en auto o transporte local).",
         actividades: "Balneoterapia, spa volcánico, caminatas ecológicas."
       },
       {
@@ -459,6 +486,7 @@
         platoImagen: fotosPlatos.fritada,
         imagen: "https://commons.wikimedia.org/wiki/Special:FilePath/Ciudad%20del%20Conocimiento%20Yachay,%20Urcuqu%C3%AD.jpg?width=1000",
         descripcion: "Campus universitario y parque tecnológico ubicado en el antiguo ingenio azucarero San José, combinando historia haciendera con investigación científica.",
+        comoLlegar: "En el cantón San Miguel de Urcuquí; se llega en unos 30–40 min desde Ibarra por carretera hacia Urcuquí / Yachay.",
         actividades: "Recorridos arquitectónicos, ciclovías, observación de fauna silvestre."
       }
     ];
@@ -479,13 +507,11 @@
         return `
           <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm card-hover flex flex-col">
             <div class="relative h-56 bg-slate-200 overflow-hidden">
-              <img
-                src="${lugar.imagen}"
-                alt="${lugar.nombre} - ${lugar.cantonNombre}"
-                loading="lazy"
-                onerror="this.onerror=null; this.src='${fallbackImg}';"
-                class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-              />
+              <img src="${lugar.imagen}"
+                   alt="${lugar.nombre} - ${lugar.cantonNombre}"
+                   loading="lazy"
+                   onerror="this.onerror=null; this.src='${fallbackImg}';"
+                   class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
               <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-slate-900/75 backdrop-blur-sm text-white text-xs font-bold tracking-wide">
                 ${lugar.cantonNombre}
               </span>
@@ -493,6 +519,7 @@
                 ${lugar.altitud}
               </span>
             </div>
+
             <div class="p-6 flex-1 flex flex-col">
               <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 mb-1">
                 ${lugar.categoria}
@@ -500,28 +527,29 @@
               <h3 class="text-xl font-extrabold text-slate-900 leading-snug">
                 ${lugar.nombre}
               </h3>
-              <p class="mt-2.5 text-slate-600 text-sm leading-relaxed line-clamp-3 flex-1">
+              <p class="mt-2.5 text-slate-600 text-sm leading-relaxed line-clamp-3">
                 ${lugar.descripcion}
               </p>
 
+              <!-- Bloque Cómo Llegar en la tarjeta -->
+              <div class="mt-3 p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/75 text-xs text-emerald-950 flex-1">
+                <strong class="block text-[11px] uppercase tracking-wider text-emerald-800 mb-0.5">Cómo llegar</strong>
+                <span class="line-clamp-2 leading-snug">${lugar.comoLlegar}</span>
+              </div>
+
               <!-- Bloque de Plato Típico con foto real en la tarjeta -->
-              <div class="mt-3.5 p-2.5 rounded-xl bg-amber-50/85 border border-amber-200/75 text-xs text-amber-950 flex items-center gap-2.5">
-                <img
-                  src="${lugar.platoImagen}"
-                  alt="${lugar.platoTipico}"
-                  loading="lazy"
-                  class="w-12 h-12 rounded-lg object-cover shrink-0 border border-amber-200 bg-amber-100"
-                />
+              <div class="mt-3 p-2.5 rounded-xl bg-amber-50/85 border border-amber-200/75 text-xs text-amber-950 flex items-center gap-2.5">
+                <img src="${lugar.platoImagen}"
+                     alt="${lugar.platoTipico}"
+                     loading="lazy"
+                     class="w-12 h-12 rounded-lg object-cover shrink-0 border border-amber-200 bg-amber-100" />
                 <span class="line-clamp-2 leading-snug"><strong>Plato típico:</strong> ${lugar.platoTipico}</span>
               </div>
 
               <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
-                <button
-                  onclick="abrirModal(${indexOriginal})"
-                  class="text-sm font-bold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1.5 transition-colors"
-                >
-                  Ver detalles
-                  <span aria-hidden="true">→</span>
+                <button onclick="abrirModal(${indexOriginal})"
+                        class="text-sm font-bold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1.5 transition-colors">
+                  Ver detalles <span aria-hidden="true">→</span>
                 </button>
               </div>
             </div>
@@ -572,6 +600,7 @@
       document.getElementById("modal-altitud").textContent = lugar.altitud;
       document.getElementById("modal-titulo").textContent = lugar.nombre;
       document.getElementById("modal-descripcion").textContent = lugar.descripcion;
+      document.getElementById("modal-llegada").textContent = lugar.comoLlegar;
       document.getElementById("modal-plato").textContent = lugar.platoTipico;
       document.getElementById("modal-actividades").textContent = lugar.actividades;
 
@@ -589,6 +618,7 @@
     document.getElementById("modal-detalle").addEventListener("click", (e) => {
       if (e.target.id === "modal-detalle") cerrarModal();
     });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") cerrarModal();
     });
